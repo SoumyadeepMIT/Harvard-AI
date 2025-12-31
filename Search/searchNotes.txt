@@ -1,0 +1,22 @@
+Search Algos 
+Uninformed Search
+DFS - Depth First Search - Uses stack - Explores the whole path before exploring new option
+BFS - Breadth First Search - Uses Queue - Explres cells based on their distance from start
+
+Informed Search
+Greedy Best First Search
+Choose a heurestic function. For example, in a maze problem it can be the manhattan distance between the goal and a cell
+Still not optimal
+
+A* Search
+Search algo that expands node with lower g(n) + h(n)
+g(n) = cost to reach node
+h(n) = estimated cost to goal
+
+Adverserial Search - Two person game
+Tic Tac toe - One person trying to maximize and the other to minimize
+Minmax
+Not optimal for large games
+Can be optimized for small games by using alpha - beta pruning
+But in other big games like chess, checkers we look for depth-limited Minmax
+Where instead of looking for possibilties till the end we limit it to a certain no. of future possibilties.

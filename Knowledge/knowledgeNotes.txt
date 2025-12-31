@@ -1,0 +1,80 @@
+Knowledge based agents - agents that reason by operating on internal respresentations of Knowledge
+Sentence - An assertion about the world in knowledge respresentation language
+
+Propositional Logic - Symbols P,Q,R represent some fact (sentence)
+Logical connectives - not, and '^', or 'V', implication '->', biconditional '<->'
+implication F F T
+            F T T 
+            T F F 
+            T T T
+
+biconditional F F T
+              F T F 
+              T F F 
+              T T T 
+
+knowledge base (KB) - a set of sentences known by a knowlege based agent
+Entailment (alpha entails beta)(|=) - This means in every model in which sentence aplha is true, sentence beta is also true
+inference - The process of deriving new sentences old ones
+
+Algorithms for deriving inference - 
+Model Checking
+-> To determine if KB entails alphha:
+    Enumerate all possible models
+    If in every model where KB is true, aplha is also true, that means KB entails alpha
+
+Knowledge Engineering - Encode an idea to a computer to get inferences from knowledge
+
+Clue game example
+KB - (mustard v plum v scarlet)
+     (ballroom v kitchen v library)
+     (knife v revolver v wrench)
+     
+Model checking 2^n operations if n symbols. Therefore, not efficient
+
+Inference Rules
+Modus Ponen - A=>B and A then B
+And Elimination - A ^ B then A
+Double Negation Elimination - ~(~A) then A
+Implication Elimination - A->B then ~A v B
+biconditional Elimination - A<->B then  (A->B) ^ (B->A)
+De Morgan's Law - ~(A^B) then ~A v ~B
+                  ~(A v B) then ~A ^ ~B
+Distributive Law - (A^(B v C)) then (A^B) v (A^C)
+                   (A v (B^C)) then (A v B) ^ (A v C)
+
+Theorem Proving (Use concept of search problems)
+-> Initial State: starting knowledge base
+-> Actions: inference Rules
+-> transition model: new knowledge base after inference
+-> goal test: check statement we're trying to prove
+-> path cost function: no. of steps in proof
+
+Powerful inference Rule (Resolution)
+(P v Q) and ~P then Q
+(P v Q) and (~P v R) then (Q v R)
+
+Disjunction - Connected with or
+Conjunction - Connected with And
+Clause - A disjuction of literals eg P v Q v R 
+Conjunctive Normal Form (CNF) - logical sentence that is a conjunction of clauses
+ Process of conversion to CNF
+ 1. Eliminate biconditionals
+ 2. Eliminate implications
+ 3. Move not inwards
+ 4. Use distributive law to distribute v wherever possible
+
+Empty clause always false
+Inference by resolution
+- To determine KB entails A:
+    Check if (KB ^ ~A) is a contradiction?
+        If so, KB entails A 
+        Otherwise not
+    Convert (KB ^ ~A) to CNF
+    Keep checking to see if we can use resolution to produce a new clause
+    -If ever we produce the empty clause, we have a contradiction, therefore KB entails A
+    -Otherwise, if we cant add new clauses, no entailment.
+
+First-Order Logic better than Propositional Logic
+
+Divide Symbols into Constant Symbols and Predicate Symbols

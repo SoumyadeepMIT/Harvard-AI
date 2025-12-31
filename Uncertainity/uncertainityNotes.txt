@@ -1,0 +1,51 @@
+Probability theory
+Possible worlds (omega) - Each of them have a Probability P(omega)
+conditional Probability - P(a | b) = Probability of a given b is true
+P(a | b) = P(a ^ b) / P (b)
+
+Random variable - a variable in probability theory with a domain of possible values it can take on
+Probability distribution - Probability of each value in random variable set
+Independence - an even occurs without the need of knowing other event happened or not
+Therefore, P(a^b) = P(a) * P(b)
+Baye's Rule - P(b|a) = (P(b) * P(a|b)) / P(a)
+P(a) = 1 - P(~a)
+P(a v b) = P(a) + P(b) - P(a^b)
+
+Marginalization = P(a) = P(a,b) + P(a, ~b)
+
+Conditioning = P(a) = P(a|b) * P(b) + P(a|~b) * P(~b)
+
+Conditional probability is directly proportional to joint probability => P(A|B) = alpha * P(A^B)
+
+Bayesian Network - data structure that respresents the depedencies among random variables
+                 - Directed graph
+                 - Each node respresents random variable
+                 - X->Y means X is a parent of Y
+                 - Each node X has Probability distribution P(X|Parents(X))
+
+Inference - Inferring the probanlilities of scenarios given I know the probability of some other scenarios
+          - Query X: Variable for which to compute distribution
+          - Evidence Variables E: observed variables for event e 
+          - Hidden Variables Y: non-evidence, non-query variable
+          - Goal: Calculate P(X|e)
+
+P(X|e) = alpha * P(X,e) = alpha * (summation of P(X,e,y)) ( Using Marginalization )
+X is the query variable
+e is the evidence
+y ranges over values of hidden variables
+alpha normalizes the result
+
+Better to approximate inference values rather getting the exact value.
+This is because of too much repeated calculations.
+One way to do this - Sampling
+
+if evidence is very unlikely we throw away a lot of samples
+Taking lot of computational effort
+Soln - Likelihood Weighting
+Fix values for evidence variables
+Sample the non-evidence variables using cond probanlilities in Bayesian Network
+Weight each sample by its Likelihood: the probability of all of the evidence
+
+Markov Assumption - The assumption of current state depends on finite fixed number of previous states
+Markov chain- A distribution of random variables where each variable follows the Markov Assumption
+
